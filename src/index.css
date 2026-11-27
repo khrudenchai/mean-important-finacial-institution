@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Prompt", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #F5F5F7;
+  --bg-surface: #FFFFFF;
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --accent-primary: #0071E3;
+  --accent-primary-hover: #0077ED;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Safe-area spacing with generous 4-6 scale clearance for Android & iOS system bars */
+.safe-top-bar {
+  padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+}
+
+.safe-page-top {
+  padding-top: max(1.5rem, calc(env(safe-area-inset-top, 0px) + 1.5rem));
+}
+
+.safe-page-bottom {
+  padding-bottom: max(4rem, calc(env(safe-area-inset-bottom, 0px) + 4rem));
+}
+
+.safe-drawer-padding {
+  padding-top: max(1.5rem, calc(env(safe-area-inset-top, 0px) + 1.25rem));
+  padding-bottom: max(2.5rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+}
+
+/* 3D FlashCard flip utilities */
+.card-perspective {
+  perspective: 1200px;
+}
+
+.card-inner-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-inner-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner-3d {
+    transition: none;
+  }
+}
