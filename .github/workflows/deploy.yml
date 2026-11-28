@@ -32,10 +32,10 @@ jobs:
         run: npm run build
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        uses: actions/upload-pages@v4
+        uses: actions/upload-pages@v3
         with:
           path: dist
 
